@@ -3,4 +3,4 @@ Allow: /
 
 # Block nothing important; allow full crawl of this small site.
 
-Sitemap: https://www.hygieniccarepestcontrol.com/sitemap.xml
+Sitemap: https://robin6798.github.io/hygienecare/sitemap.xml
