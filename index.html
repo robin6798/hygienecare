@@ -25,149 +25,144 @@
   <!-- Bootstrap, Icons, Fonts -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
   <style>
-    /* all existing styles kept exactly + added reels & ant animation */
-    * { font-family: 'Inter', sans-serif; margin: 0; padding: 0; box-sizing: border-box; }
-    body { background: #fafcf8; overflow-x: hidden; position: relative; }
-    .text-brand { color: #2d6a4f; }
-    .bg-brand { background: #2d6a4f; }
-    .btn-brand { background: #2d6a4f; color: white; border-radius: 40px; padding: 12px 32px; font-weight: 600; border: none; transition: all 0.3s ease; position: relative; overflow: hidden; z-index: 1; }
-    .btn-brand::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: rgba(255,255,255,0.2); transition: left 0.4s; z-index: -1; }
-    .btn-brand:hover::before { left: 0; }
-    .btn-brand:hover { transform: scale(1.05) translateY(-3px); box-shadow: 0 12px 25px rgba(45,106,79,0.4); background: #1f8a5c; }
-    .btn-outline-brand { border: 2px solid #2d6a4f; color: #2d6a4f; border-radius: 40px; padding: 10px 28px; font-weight: 600; background: transparent; transition: 0.3s; }
-    .btn-outline-brand:hover { background: #2d6a4f; color: white; transform: scale(1.05); box-shadow: 0 8px 18px rgba(45,106,79,0.3); }
-    .pulse-animation { animation: pulse 2s infinite; }
-    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(45,106,79,0.7); } 70% { box-shadow: 0 0 0 12px rgba(45,106,79,0); } 100% { box-shadow: 0 0 0 0 rgba(45,106,79,0); } }
-    .hero-bg { 
-      background: linear-gradient(105deg, rgba(240,247,240,0.92) 0%, rgba(226,239,229,0.92) 100%), url('https://images.unsplash.com/photo-1622753039709-9e2b45a9943d?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
-      padding: 4rem 0;
-      border-bottom: 5px solid #2d6a4f20;
-      background-attachment: fixed;
+    /* ===== Hygienic Care — Premium Eco redesign (brand green + lime accent) ===== */
+    :root{
+      --green:#2d6a4f; --green-700:#235741; --green-900:#14281f;
+      --green-50:#eef6ef; --green-100:#dcebe1;
+      --lime:#a8d84b; --lime-bright:#c0ec62; --lime-dark:#6f9e2a;
+      --cream:#f5f9f0; --paper:#ffffff; --ink:#1b2a22; --muted:#5f7066;
+      --line:#e6ede2;
+      --shadow-sm:0 4px 18px rgba(20,40,31,.06);
+      --shadow:0 18px 44px rgba(20,40,31,.10);
+      --shadow-lg:0 34px 70px rgba(20,40,31,.18);
+      --radius:26px; --radius-lg:36px;
     }
-    .card-service { 
-      border: none; 
-      border-radius: 28px; 
-      background: white; 
-      box-shadow: 0 12px 30px rgba(0,40,20,0.04); 
-      transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
-      height: 100%; 
-      padding: 0 0 1.5rem 0;
-      position: relative;
-      overflow: hidden;
-    }
-    .card-service:hover { 
-      transform: translateY(-15px) scale(1.02); 
-      box-shadow: 0 30px 45px rgba(45,106,79,0.25); 
-    }
-    .card-service:after {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 5px;
-      height: 0;
-      background: #2d6a4f;
-      transition: height 0.4s ease;
-    }
-    .card-service:hover:after { height: 100%; }
-    .service-img {
-      width: 100%;
-      height: 160px;
-      object-fit: cover;
-      border-top-left-radius: 28px;
-      border-top-right-radius: 28px;
-      transition: 0.3s;
-    }
-    .card-service:hover .service-img { transform: scale(1.03); }
-    .card-content { padding: 1.2rem 1.2rem 0.5rem 1.2rem; }
-    .icon-lg { font-size: 2rem; color: #2d6a4f; margin-right: 8px; vertical-align: middle; }
-    .procedure-list { list-style: none; padding-left: 0; font-size: 0.85rem; }
-    .procedure-list li { margin-bottom: 0.4rem; }
-    .procedure-list i { color: #2d6a4f; margin-right: 5px; }
-    .badge-city { background: #e1f0e7; color: #1d543c; padding: 10px 20px; border-radius: 40px; font-weight: 500; margin: 5px; display: inline-block; transition: 0.2s; cursor: default; }
-    .badge-city:hover { background: #2d6a4f; color: white; transform: scale(1.05); }
-    .map-container { border-radius: 28px; overflow: hidden; border: 5px solid white; box-shadow: 0 20px 35px rgba(0,0,0,0.1); }
-    .footer { background: #1a2e24; color: #e2efd8; }
-    .footer a { color: #b3d9c0; text-decoration: none; transition: 0.2s; }
-    .footer a:hover { color: white; padding-left: 5px; }
-    .whatsapp-float { position: fixed; bottom: 25px; right: 25px; background: #25D366; color: white; width: 65px; height: 65px; border-radius: 50%; font-size: 34px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); z-index: 999; display: flex; align-items: center; justify-content: center; transition: 0.3s; animation: bounce 2s infinite; }
-    @keyframes bounce { 0%,20%,50%,80%,100%{transform:translateY(0);} 40%{transform:translateY(-20px);} 60%{transform:translateY(-10px);} }
-    .whatsapp-float:hover { background: #20b859; transform: scale(1.15) rotate(5deg); animation: none; }
-    .call-float { bottom: 105px; background: #fcb42e; right: 25px; width: 65px; height: 65px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; color: #1e3b2c; box-shadow: 0 8px 18px rgba(0,0,0,0.15); transition: 0.3s; animation: pulse 1.8s infinite; }
-    .call-float:hover { background: #ffa41c; transform: scale(1.1); }
-    .section-title { font-weight: 700; color: #1e3b2c; position: relative; padding-bottom: 15px; margin-bottom: 30px; }
-    .section-title:after { content: ''; position: absolute; bottom: 0; left: 0; width: 80px; height: 5px; background: #2d6a4f; border-radius: 8px; }
-    .top-bar { background: #1a2e24; color: #e2efd8; font-size: 0.9rem; padding: 8px 0; border-bottom: 2px solid #2d6a4f; }
-    .top-bar a { color: #fff; text-decoration: none; margin: 0 10px; }
-    .top-bar i { margin-right: 5px; }
+    *{font-family:'Inter',sans-serif;margin:0;padding:0;box-sizing:border-box;}
+    body{background:var(--cream);color:var(--ink);overflow-x:hidden;position:relative;line-height:1.65;-webkit-font-smoothing:antialiased;}
+    body::before{content:'';position:fixed;top:-12%;right:-12%;width:46vw;height:46vw;background:radial-gradient(circle,rgba(168,216,75,.16),transparent 70%);z-index:-1;pointer-events:none;}
+    body::after{content:'';position:fixed;bottom:-16%;left:-12%;width:52vw;height:52vw;background:radial-gradient(circle,rgba(45,106,79,.10),transparent 70%);z-index:-1;pointer-events:none;}
+    h1,h2,h3,h4,h5,h6{font-family:'Fraunces',serif;color:var(--green-900);letter-spacing:-.01em;line-height:1.18;}
+    .display-4,.display-6{font-weight:600!important;}
+    p{color:var(--muted);}
+    .lead{color:#48584f;}
+    .text-secondary,.text-muted{color:var(--muted)!important;}
+    .text-brand{color:var(--green)!important;}
+    .bg-brand{background:var(--green)!important;}
+    .bg-light{background:var(--green-50)!important;}
+    section{position:relative;z-index:1;}
+    .text-white,.text-white p,.text-white h1,.text-white h2,.text-white h3{color:#fff!important;}
+    .accent-text{position:relative;white-space:nowrap;z-index:0;}
+    .accent-text::after{content:'';position:absolute;left:-2px;right:-2px;bottom:.06em;height:.34em;background:var(--lime);opacity:.55;border-radius:4px;z-index:-1;}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;font-family:'Inter',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--lime-dark);margin-bottom:.7rem;}
+    .eyebrow::before{content:'';width:28px;height:2px;background:var(--lime);border-radius:2px;}
 
-    /* ===== REELS SECTION STYLES (9:16 fixed ratio) ===== */
-    .reels-container {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.5rem;
-      justify-content: center;
-    }
-    .reel-item {
-      flex: 1 1 220px;
-      min-width: 180px;
-      max-width: 260px;
-      cursor: pointer;
-      transition: transform 0.2s ease;
-      border-radius: 24px;
-      background: #fff;
-      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-      overflow: hidden;
-    }
-    .video-wrapper {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 9 / 16;   /* Forces 9:16 aspect ratio */
-      background: #000;
-    }
-    .reel-video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;      /* Crops to fill 9:16 container */
-      display: block;
-    }
-    /* responsive: desktop row, mobile stacked one by one */
-    @media (max-width: 768px) {
-      .reels-container {
-        flex-direction: column;
-        align-items: center;
-      }
-      .reel-item {
-        max-width: 320px;
-        width: 100%;
-      }
-    }
+    /* buttons */
+    .btn-brand{background:var(--green);color:#fff;border-radius:50px;padding:12px 30px;font-weight:600;border:none;transition:.3s;box-shadow:0 8px 20px rgba(45,106,79,.22);}
+    .btn-brand:hover{background:var(--green-700);color:#fff;transform:translateY(-3px);box-shadow:0 14px 28px rgba(45,106,79,.3);}
+    .btn-accent{background:linear-gradient(135deg,var(--lime-bright),var(--lime));color:var(--green-900);border-radius:50px;padding:12px 30px;font-weight:700;border:none;transition:.3s;box-shadow:0 10px 24px rgba(124,171,46,.32);}
+    .btn-accent:hover{color:var(--green-900);transform:translateY(-3px) scale(1.02);box-shadow:0 16px 34px rgba(124,171,46,.45);}
+    .btn-outline-brand{border:2px solid var(--green);color:var(--green);border-radius:50px;padding:10px 26px;font-weight:600;background:transparent;transition:.3s;}
+    .btn-outline-brand:hover{background:var(--green);color:#fff;transform:translateY(-2px);}
+    .btn-light{border-radius:50px;font-weight:700;}
+    .pulse-animation{animation:pulse 2.2s infinite;}
+    @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(168,216,75,.6);}70%{box-shadow:0 0 0 16px rgba(168,216,75,0);}100%{box-shadow:0 0 0 0 rgba(168,216,75,0);}}
 
-    /* Ant roaming styles - initially hidden */
-    .ant {
-      position: absolute;
-      background-image: url("https://ianparberry.files.wordpress.com/2013/02/antwalk.gif");
-      background-size: cover;
-      pointer-events: none;
-      z-index: 9999;
-      width: 30px;
-      height: 30px;
-      transition: none;
-    }
-    #ant-roam-container {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 9999;
-      display: none; /* hidden by default, shown on activity */
-    }
+    /* in-card Enquire pops lime */
+    .card-service .btn-brand{background:linear-gradient(135deg,var(--lime-bright),var(--lime));color:var(--green-900);box-shadow:0 6px 16px rgba(124,171,46,.28);}
+    .card-service .btn-brand:hover{background:var(--lime);color:var(--green-900);}
+
+    /* top bar */
+    .top-bar{background:var(--green-900);color:#d7e8d7;font-size:.86rem;padding:9px 0;}
+    .top-bar a{color:#fff;text-decoration:none;margin:0 8px;}
+    .top-bar i{color:var(--lime);margin-right:5px;}
+
+    /* navbar */
+    .navbar{background:rgba(255,255,255,.9)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:var(--shadow-sm);}
+    .navbar-brand{font-family:'Fraunces',serif;font-weight:600;}
+    .nav-link{font-weight:500;color:var(--ink);border-radius:30px;padding:.4rem .9rem!important;transition:.2s;}
+    .nav-link:hover{color:var(--green);background:var(--green-50);}
+
+    /* hero */
+    .hero-bg{background:linear-gradient(160deg,#fbfdf7 0%,#edf6e8 55%,#e2efdc 100%);padding:3rem 0 5rem;position:relative;overflow:hidden;}
+    .hero-bg::before{content:'';position:absolute;top:-60px;right:-40px;width:340px;height:340px;background:radial-gradient(circle,rgba(168,216,75,.28),transparent 70%);border-radius:50%;pointer-events:none;}
+    .hero-badge{background:#fff;color:var(--green);border:1px solid var(--green-100);border-radius:50px;padding:.5rem 1.05rem;font-weight:600;font-size:.85rem;box-shadow:var(--shadow-sm);display:inline-flex;align-items:center;}
+    .hero-img-frame{background:#fff;padding:14px;border-radius:44px 44px 44px 120px;box-shadow:var(--shadow-lg);position:relative;display:inline-block;max-width:100%;}
+    .hero-img-frame img{border-radius:30px 30px 30px 106px;width:100%;object-fit:cover;display:block;}
+    .hero-stat{position:absolute;background:#fff;border-radius:18px;padding:.6rem .9rem;box-shadow:var(--shadow);font-weight:700;color:var(--green-900);font-size:.84rem;display:flex;align-items:center;gap:.5rem;z-index:2;}
+    .hero-stat i{color:var(--lime-dark);font-size:1.15rem;}
+    .hero-stat .num{font-family:'Fraunces',serif;font-size:1.05rem;line-height:1;}
+    .hero-stat.s1{bottom:20px;left:-10px;}
+    .hero-stat.s2{top:24px;right:-6px;}
+
+    /* trust strip */
+    .trust-strip{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow);padding:1.4rem 1rem;margin-top:-2.8rem;position:relative;z-index:5;}
+    .trust-item{font-weight:600;color:var(--green-900);display:flex;align-items:center;justify-content:center;gap:.55rem;font-size:.98rem;}
+    .trust-item i{color:var(--lime-dark);font-size:1.3rem;}
+
+    /* cards */
+    .card-service{border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);box-shadow:var(--shadow-sm);transition:.35s cubic-bezier(.2,.7,.3,1.15);overflow:hidden;height:100%;}
+    .card-service:hover{transform:translateY(-10px);box-shadow:var(--shadow);border-color:var(--green-100);}
+    .service-img{width:100%;height:175px;object-fit:cover;transition:.45s;display:block;}
+    .card-service:hover .service-img{transform:scale(1.05);}
+    .card-content{padding:1.35rem;}
+    .icon-lg{font-size:1.5rem;color:var(--green);margin-right:8px;vertical-align:middle;}
+    .procedure-list{list-style:none;padding-left:0;font-size:.85rem;}
+    .procedure-list li{margin-bottom:.4rem;color:var(--muted);}
+    .procedure-list i{color:var(--lime-dark);margin-right:6px;}
+
+    /* section titles */
+    .section-title{font-weight:600;color:var(--green-900);position:relative;padding-bottom:16px;margin-bottom:26px;}
+    .section-title:after{content:'';position:absolute;bottom:0;left:0;width:64px;height:4px;background:linear-gradient(90deg,var(--green),var(--lime));border-radius:8px;}
+
+    /* area badges */
+    .badge-city{background:var(--green-50);color:var(--green-700);padding:9px 18px;border-radius:50px;font-weight:500;margin:5px;display:inline-block;transition:.2s;border:1px solid transparent;font-size:.88rem;cursor:default;}
+    .badge-city:hover{background:var(--green);color:#fff;transform:translateY(-2px);}
+    a.badge-city{border-color:var(--lime);color:var(--green-900);}
+    a.badge-city:hover{background:var(--lime);color:var(--green-900);}
+
+    /* forms */
+    .form-control,.form-select{border-radius:14px;border:1.5px solid var(--line);padding:.8rem 1rem;}
+    .form-control:focus,.form-select:focus{border-color:var(--green);box-shadow:0 0 0 .22rem rgba(45,106,79,.13);}
+
+    /* map + rounded cards */
+    .map-container{border-radius:var(--radius);overflow:hidden;border:8px solid #fff;box-shadow:var(--shadow);}
+    .rounded-4,.rounded-5{border-radius:var(--radius)!important;}
+
+    /* testimonial / why-us accents */
+    #testimonials .bg-white{border:1px solid var(--line);border-left:4px solid var(--lime);}
+    #whyus .bi{color:var(--green)!important;}
+
+    /* footer */
+    .footer{background:var(--green-900);color:#cfe0cf;}
+    .footer p{color:#aec3b2;}
+    .footer a{color:#aec3b2;text-decoration:none;transition:.2s;}
+    .footer a:hover{color:var(--lime);padding-left:4px;}
+
+    /* floating buttons */
+    .whatsapp-float{position:fixed;bottom:25px;right:25px;background:#25D366;color:#fff;width:62px;height:62px;border-radius:50%;font-size:32px;box-shadow:0 10px 25px rgba(0,0,0,.2);z-index:999;display:flex;align-items:center;justify-content:center;transition:.3s;animation:bounce 2.4s infinite;}
+    @keyframes bounce{0%,20%,50%,80%,100%{transform:translateY(0);}40%{transform:translateY(-16px);}60%{transform:translateY(-8px);}}
+    .whatsapp-float:hover{background:#20b859;transform:scale(1.12) rotate(5deg);animation:none;}
+    .call-float{position:fixed;bottom:100px;right:25px;background:linear-gradient(135deg,var(--lime-bright),var(--lime));width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;color:var(--green-900);box-shadow:0 8px 18px rgba(0,0,0,.15);transition:.3s;z-index:999;}
+    .call-float:hover{transform:scale(1.1);}
+
+    /* ===== REELS SECTION (9:16 fixed ratio) ===== */
+    .reels-container{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:center;}
+    .reel-item{flex:1 1 220px;min-width:180px;max-width:260px;cursor:pointer;transition:transform .2s ease;border-radius:24px;background:#fff;box-shadow:var(--shadow-sm);overflow:hidden;border:1px solid var(--line);}
+    .reel-item:hover{transform:translateY(-6px);box-shadow:var(--shadow);}
+    .video-wrapper{position:relative;width:100%;aspect-ratio:9/16;background:#000;}
+    .reel-video{width:100%;height:100%;object-fit:cover;display:block;}
+    @media (max-width:768px){.reels-container{flex-direction:column;align-items:center;}.reel-item{max-width:320px;width:100%;}.hero-stat.s1{left:6px;}.hero-stat.s2{right:6px;}}
+
+    /* Ant roaming (kept) */
+    .ant{position:absolute;background-image:url("https://ianparberry.files.wordpress.com/2013/02/antwalk.gif");background-size:cover;pointer-events:none;z-index:9999;width:30px;height:30px;transition:none;}
+    #ant-roam-container{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;display:none;}
   </style>
   <!-- JSON-LD LocalBusiness Schema with updated address -->
   <script type="application/ld+json">
@@ -241,22 +236,23 @@
     <div class="container py-4 py-md-5">
       <div class="row align-items-center g-5">
         <div class="col-lg-7 animate__animated animate__fadeInLeft">
-          <span class="badge bg-white text-brand py-2 px-3 mb-3 border"><i class="bi bi-award-fill text-warning me-1"></i> #1 Pest Control in Chennai</span>
-          <h1 class="display-4 fw-bold lh-1 mb-3">🛡️ Hygienic Care: <span style="color: #2d6a4f;"></span>Pest Control Services</span></h1>
-          <div class="fw-bold text-brand fs-3 mb-2"><i class="bi bi-quote"></i> Say goodbye to pests, hello to healthy home <i class="bi bi-quote"></i></div>
-          <p class="lead text-secondary">We are committed to providing pest control services in the most humane way. Integrated Pest Management (IPM) since 2018.</p>
+          <span class="hero-badge mb-3"><i class="bi bi-award-fill text-warning me-2"></i> #1 Rated Pest Control in Chennai</span>
+          <h1 class="display-4 mt-3 mb-3">Chennai's Safe &amp; Expert<br><span class="accent-text">Pest Control</span> Service</h1>
+          <p class="fs-4 text-brand fw-semibold mb-3" style="font-family:'Fraunces',serif;">Say goodbye to pests — hello to a healthy home.</p>
+          <p class="lead">Humane, eco-conscious Integrated Pest Management (IPM) using WHO &amp; CIB-approved, odourless chemicals. Free inspection and same-day service across Chennai since 2018.</p>
           <div class="d-flex flex-wrap gap-3 mt-4">
-            <a href="#contact" class="btn btn-brand btn-lg px-4 py-3 pulse-animation"><i class="bi bi-calendar-check me-2"></i> Free Inspection</a>
+            <a href="#contact" class="btn btn-accent btn-lg px-4 py-3 pulse-animation"><i class="bi bi-calendar-check me-2"></i> Free Inspection</a>
             <a href="https://wa.me/918122446622" class="btn btn-outline-brand btn-lg px-4 py-3"><i class="bi bi-whatsapp me-2"></i> WhatsApp Now</a>
           </div>
           <div class="mt-4 d-flex align-items-center text-secondary">
-            <i class="bi bi-shield-check text-brand me-2 fs-4"></i> <span>WHO approved • CIB registered • Odorless chemicals</span>
+            <i class="bi bi-shield-check text-brand me-2 fs-4"></i> <span>WHO approved • CIB registered • Odourless &amp; pet-safe</span>
           </div>
         </div>
         <div class="col-lg-5 text-center animate__animated animate__fadeInRight">
-          <div class="bg-white p-3 rounded-5 shadow-lg">
-            <img src="images/shutterstock_683393986-min-min-1.jpg" alt="Hygienic Care technician" class="img-fluid rounded-4" style="max-height: 250px; width: 100%; object-fit: cover;">
-            <p class="mt-3 mb-0 fw-semibold"><i class="bi bi-star-fill text-warning"></i><i class="bi bi-star-fill text-warning"></i><i class="bi bi-star-fill text-warning"></i><i class="bi bi-star-fill text-warning"></i><i class="bi bi-star-half text-warning"></i> 1000+ happy customers</p>
+          <div class="hero-img-frame">
+            <img src="images/shutterstock_683393986-min-min-1.jpg" alt="Hygienic Care pest control technician in Chennai" style="max-height: 340px;">
+            <div class="hero-stat s1"><i class="bi bi-emoji-smile-fill"></i><span><span class="num">1000+</span><br>Happy homes</span></div>
+            <div class="hero-stat s2"><i class="bi bi-star-fill"></i><span><span class="num">4.8★</span><br>Rated service</span></div>
           </div>
         </div>
       </div>
@@ -264,17 +260,20 @@
   </section>
 
   <!-- Trust badges -->
-  <div class="container py-3 border-bottom">
-    <div class="row text-center g-2">
-      <div class="col-6 col-md-3"><i class="bi bi-check-circle-fill text-brand"></i> 24/7 Service</div>
-      <div class="col-6 col-md-3"><i class="bi bi-check-circle-fill text-brand"></i> 100% Safe</div>
-      <div class="col-6 col-md-3"><i class="bi bi-check-circle-fill text-brand"></i> Warranty Support</div>
-      <div class="col-6 col-md-3"><i class="bi bi-check-circle-fill text-brand"></i> Low Cost</div>
+  <div class="container">
+    <div class="trust-strip">
+      <div class="row text-center g-3">
+        <div class="col-6 col-md-3"><div class="trust-item"><i class="bi bi-clock-history"></i> 24/7 Service</div></div>
+        <div class="col-6 col-md-3"><div class="trust-item"><i class="bi bi-shield-fill-check"></i> 100% Family Safe</div></div>
+        <div class="col-6 col-md-3"><div class="trust-item"><i class="bi bi-patch-check-fill"></i> Warranty Support</div></div>
+        <div class="col-6 col-md-3"><div class="trust-item"><i class="bi bi-tag-fill"></i> Affordable Pricing</div></div>
+      </div>
     </div>
   </div>
 
   <!-- ABOUT section -->
   <section id="about" class="container my-5">
+    <span class="eyebrow">About Us</span>
     <h2 class="section-title display-6 fw-bold">Leading Pest Control Services in Chennai</h2>
     <p>Hygienic Care Pest Control is a premier pest management provider in Chennai with over a decade of professional experience. We offer comprehensive solutions including Cockroach Control, Mosquito Control, Bed Bug Treatment, Termite Control, Rodent Control, Fly Control, Bird Netting, Wood Borer Treatment, Spider Control, and High Roof Cleaning. Our service model is based on <strong>Integrated Pest Management (IPM)</strong> using WHO & CIB approved chemicals. We strictly adhere to safety protocols and ensure humane pest elimination.</p>
     <p><strong>Our 3i Philosophy:</strong> Implicit, Inexpensive, Innovative. We guarantee pest control within stipulated time through aggressive yet safe mechanisms.</p>
@@ -357,6 +356,7 @@
 
   <!-- SERVICES grid (unchanged) -->
   <section id="services" class="container my-5 pt-4">
+    <span class="eyebrow">Our Services</span>
     <h2 class="section-title display-6 fw-bold">🐜 Specialized Pest Control Services in Chennai</h2>
     <p class="text-muted mb-4">Pick your pest and tap <strong>Enquire</strong> for an instant WhatsApp quote — or call us directly. Free inspection &amp; WHO-approved chemicals.</p>
     <div class="row g-4 align-items-stretch">
@@ -398,10 +398,10 @@
   <section id="clients" class="bg-light py-5"><div class="container text-center"><h2 class="section-title display-6 fw-bold">Our Clients</h2><p>We thank our customers for continuous support.</p><div class="row"><div class="col-md-4"><h4>95% Happy Customers</h4></div><div class="col-md-4"><h4>100% Trained Staff</h4></div><div class="col-md-4"><h4>1K+ Satisfied Clients</h4></div></div></div></section>
   <section id="gallery" class="container my-5"><h2 class="section-title display-6 fw-bold">Gallery</h2><div class="row"><div class="col-6 col-md-3 mb-3"><img src="images/images (17).jpg" class="img-fluid rounded-4" alt="work"></div><div class="col-6 col-md-3 mb-3"><img src="images/images (16).jpg" class="img-fluid rounded-4" alt="work"></div><div class="col-6 col-md-3 mb-3"><img src="images/images (21).jpg" class="img-fluid rounded-4" alt="work"></div><div class="col-6 col-md-3 mb-3"><img src="images/images (18).jpg" class="img-fluid rounded-4" alt="work"></div></div></section>
   <section id="testimonials" class="container my-5"><h2 class="section-title display-6 fw-bold">Customer Voice</h2><div><div class="bg-white p-3 rounded-4 shadow-sm mb-2"><strong>Raja:</strong> Very professional and knowledgeable.</div><div class="bg-white p-3 rounded-4 shadow-sm mb-2"><strong>David</strong> Best pest control services in Chennai.</div><div class="bg-white p-3 rounded-4 shadow-sm mb-2"><strong>Sundhar</strong> Very responsive team.</div><div class="bg-white p-3 rounded-4 shadow-sm mb-2"><strong>M Lakshmi</strong> Excellent termite treatment.</div></div></section>
-  <section id="whyus" class="container my-5"><h2 class="section-title display-6 fw-bold">Why Hygienic Care?</h2><div class="row g-4"><div class="col-md-4"><div class="d-flex gap-3"><i class="bi bi-shield-check text-brand fs-1"></i><div><h4>Licensed & Professional</h4><p>Highly trained, certified technicians.</p></div></div></div><div class="col-md-4"><div class="d-flex gap-3"><i class="bi bi-headset fs-1 text-brand"></i><div><h4>24x7 Customer Support</h4><p>Free consultation & inspection.</p></div></div></div><div class="col-md-4"><div class="d-flex gap-3"><i class="bi bi-emoji-smile fs-1 text-brand"></i><div><h4>1K+ Happy Customers</h4><p>First-rate customer delight.</p></div></div></div></div></section>
-  <section id="contact" class="container my-5"><div class="row g-5"><div class="col-lg-6"><h2 class="section-title display-6 fw-bold">Get attractive offer – Just fill the enquiry form</h2><p>Call, WhatsApp or leave a message. We’ll respond within 30 minutes.</p><div class="d-flex gap-3 mb-4"><a href="tel:+918122446622" class="btn btn-brand py-3 px-4"><i class="bi bi-telephone"></i> 81224 46622</a><a href="https://wa.me/918122446622" class="btn btn-outline-brand py-3 px-4"><i class="bi bi-whatsapp"></i> WhatsApp</a></div><form class="bg-white p-4 rounded-4 shadow-sm"><div class="mb-3"><input type="text" class="form-control form-control-lg" placeholder="Your Name" required></div><div class="mb-3"><input type="tel" class="form-control form-control-lg" placeholder="Phone Number" required></div><div class="mb-3"><select class="form-select form-select-lg"><option>Select service</option><option>Rodent</option><option>Cockroach</option><option>Termite</option><option>Mosquito</option><option>Bed Bug</option><option>Bird Netting</option><option>Wood Borer</option><option>Spider</option><option>High Roof Cleaning</option></select></div><button type="submit" class="btn btn-brand w-100 py-3">Request Free Inspection</button></form></div><div class="col-lg-6"><div class="map-container"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d248756.11670862573!2d80.04419656705946!3d13.047487785971571!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5265ea4f7d3361%3A0x6e61a70b7b3a7c6d!2sChennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1710087654321!5m2!1sen!2sin" width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy"></iframe></div><div class="mt-3 bg-white p-3 rounded-4"><p><i class="bi bi-building"></i> <strong>Hygienic Care Pest Control</strong><br>28/6, Sydoji Street, Triplicane, Chennai-5.</p><p><i class="bi bi-envelope"></i> care@hygieniccarepestcontrol.com</p><p><i class="bi bi-telephone"></i> +91 81224 46622</p></div></div></div></section>
-  <section class="bg-brand text-white py-5" style="background: #1f8a5c;"><div class="container text-center"><h2 class="fw-bold animate__animated animate__tada">🛡️ Say goodbye to annoying pests. Call Hygienic Care now!</h2><p class="fs-5">Same-day service • Free inspection • Long-term protection</p><a href="tel:+918122446622" class="btn btn-light btn-lg text-brand fw-bold px-5 py-3 mt-2"><i class="bi bi-telephone"></i> Call 81224 46622</a><a href="https://wa.me/918122446622" class="btn btn-outline-light btn-lg fw-bold px-5 py-3 mt-2 ms-2"><i class="bi bi-whatsapp"></i> WhatsApp</a></div></section>
-  <section id="areas" class="bg-light py-5"><div class="container"><h2 class="section-title display-6 fw-bold">📍 Areas We Cover in Chennai</h2><div style="max-height:300px; overflow:auto; background:white; border-radius:28px; padding:10px;"><span class="badge-city">Abhiramapuram</span><a href="pest-control-adyar.html" class="badge-city text-decoration-none" style="cursor:pointer">Adyar</a><span class="badge-city">Alandur</span><span class="badge-city">Alwarthirunagar</span><a href="pest-control-ambattur.html" class="badge-city text-decoration-none" style="cursor:pointer">Ambattur</a><span class="badge-city">Aminjikarai</span><span class="badge-city">Anakaputhur</span><span class="badge-city">Annamalaipuram</span><a href="pest-control-anna-nagar.html" class="badge-city text-decoration-none" style="cursor:pointer">Anna nagar</a><span class="badge-city">Arumbakkam</span><span class="badge-city">Ashok Nagar</span><span class="badge-city">Avadi</span><span class="badge-city">Ayanavaram</span><span class="badge-city">Besant Nagar</span><span class="badge-city">Broadway</span><span class="badge-city">Central</span><span class="badge-city">Chennai</span><span class="badge-city">Chepauk</span><span class="badge-city">Chetpet</span><span class="badge-city">Chintadripet</span><span class="badge-city">Choolai</span><span class="badge-city">Padur</span><span class="badge-city">Kelambakkam</span><span class="badge-city">ECR</span><span class="badge-city">Egmore</span><span class="badge-city">karapakkam</span><span class="badge-city">Neelankarai</span><span class="badge-city">Pozhichalur</span><span class="badge-city">Taramani</span><span class="badge-city">Ayapakkam</span><a href="pest-control-chromepet.html" class="badge-city text-decoration-none" style="cursor:pointer">Chromepet</a><span class="badge-city">Ekkaduthangal</span><span class="badge-city">Ennore</span><span class="badge-city">Gopalapuram</span><span class="badge-city">Guduvanchery</span><a href="pest-control-guindy.html" class="badge-city text-decoration-none" style="cursor:pointer">Guindy</a><span class="badge-city">Jafferkhanpet</span><span class="badge-city">K K Nagar</span><span class="badge-city">Kilpauk</span><span class="badge-city">Kodambakkam</span><span class="badge-city">Kolathur</span><span class="badge-city">Korattur</span><span class="badge-city">Korukkupet</span><span class="badge-city">Koyambedu</span><span class="badge-city">Kundrathur</span><span class="badge-city">Madhavaram</span><span class="badge-city">Madipakkam</span><span class="badge-city">Mambalam</span><span class="badge-city">Manali</span><span class="badge-city">Mandaveli</span><span class="badge-city">Washermenpet</span><span class="badge-city">Mambakkam</span><span class="badge-city">Selaiyur</span><span class="badge-city">Palavakkam</span><span class="badge-city">Maduravoyal</span><span class="badge-city">Thirumullaivoyal</span><span class="badge-city">Pammal</span><span class="badge-city">Valasaravakkam</span><span class="badge-city">Potheri</span><span class="badge-city">Iyyapanthangal</span><span class="badge-city">Mannady</span><a href="pest-control-medavakkam.html" class="badge-city text-decoration-none" style="cursor:pointer">Medavakkam</a><span class="badge-city">Meenambakkam</span><span class="badge-city">Moolakadai</span><a href="pest-control-mylapore.html" class="badge-city text-decoration-none" style="cursor:pointer">Mylapore</a><span class="badge-city">Nanganallur</span><span class="badge-city">Nandanam</span><a href="pest-control-nungambakkam.html" class="badge-city text-decoration-none" style="cursor:pointer">Nungambakkam</a><span class="badge-city">Oragadam</span><span class="badge-city">Padi</span><span class="badge-city">Pallavaram</span><span class="badge-city">Palavanthangal</span><span class="badge-city">Pattabiram</span><a href="pest-control-perambur.html" class="badge-city text-decoration-none" style="cursor:pointer">Perambur</a><span class="badge-city">Perungudi</span><span class="badge-city">Poonamallee</span><a href="pest-control-porur.html" class="badge-city text-decoration-none" style="cursor:pointer">Porur</a><span class="badge-city">Puzhal</span><span class="badge-city">Purasawalkam</span><span class="badge-city">Royapuram</span><span class="badge-city">Redhills</span><span class="badge-city">Royapettah</span><span class="badge-city">Urapakkam</span><span class="badge-city">Kovalam</span><span class="badge-city">St Thomas mount</span><span class="badge-city">Chitlapakkam</span><span class="badge-city">Kattankulathur</span><span class="badge-city">Perungalathur</span><span class="badge-city">Perumbakkam</span><span class="badge-city">Chinmaya nagar</span><span class="badge-city">Saidapet</span><span class="badge-city">Saligramam</span><span class="badge-city">Santhome</span><span class="badge-city">Sholavaram</span><a href="pest-control-sholinganallur.html" class="badge-city text-decoration-none" style="cursor:pointer">Sholinganallur</a><span class="badge-city">Sowcarpet</span><a href="pest-control-tambaram.html" class="badge-city text-decoration-none" style="cursor:pointer">Tambaram</a><span class="badge-city">Teynampet</span><span class="badge-city">Triplicane</span><span class="badge-city">Thiruverkadu</span><span class="badge-city">Thiruvottiyur</span><span class="badge-city">Tondiarpet</span><a href="pest-control-t-nagar.html" class="badge-city text-decoration-none" style="cursor:pointer">T Nagar</a><a href="pest-control-vadapalani.html" class="badge-city text-decoration-none" style="cursor:pointer">Vadapalani</a><span class="badge-city">Vandalur</span><a href="pest-control-velachery.html" class="badge-city text-decoration-none" style="cursor:pointer">Velachery</a><span class="badge-city">Villivakkam</span><span class="badge-city">Virugambakkam</span><span class="badge-city">Vyasarpadi</span><a href="pest-control-omr.html" class="badge-city text-decoration-none" style="cursor:pointer">OMR</a><span class="badge-city">Thoraipakkam</span><span class="badge-city">Siruseri</span><span class="badge-city">Pallikaranai</span><span class="badge-city">Thalambur</span><span class="badge-city">Navallur</span><span class="badge-city">Ponneri</span><span class="badge-city">thiruvanmiyur</span><span class="badge-city">nerkundram</span><span class="badge-city">thirumangalam</span></div></div></section>
+  <section id="whyus" class="container my-5"><span class="eyebrow">Why Choose Us</span><h2 class="section-title display-6 fw-bold">Why Hygienic Care?</h2><div class="row g-4"><div class="col-md-4"><div class="d-flex gap-3"><i class="bi bi-shield-check text-brand fs-1"></i><div><h4>Licensed & Professional</h4><p>Highly trained, certified technicians.</p></div></div></div><div class="col-md-4"><div class="d-flex gap-3"><i class="bi bi-headset fs-1 text-brand"></i><div><h4>24x7 Customer Support</h4><p>Free consultation & inspection.</p></div></div></div><div class="col-md-4"><div class="d-flex gap-3"><i class="bi bi-emoji-smile fs-1 text-brand"></i><div><h4>1K+ Happy Customers</h4><p>First-rate customer delight.</p></div></div></div></div></section>
+  <section id="contact" class="container my-5"><div class="row g-5"><div class="col-lg-6"><span class="eyebrow">Get In Touch</span><h2 class="section-title display-6 fw-bold">Book your free inspection today</h2><p>Call, WhatsApp or leave a message. We’ll respond within 30 minutes.</p><div class="d-flex gap-3 mb-4"><a href="tel:+918122446622" class="btn btn-brand py-3 px-4"><i class="bi bi-telephone"></i> 81224 46622</a><a href="https://wa.me/918122446622" class="btn btn-outline-brand py-3 px-4"><i class="bi bi-whatsapp"></i> WhatsApp</a></div><form class="bg-white p-4 rounded-4 shadow-sm"><div class="mb-3"><input type="text" class="form-control form-control-lg" placeholder="Your Name" required></div><div class="mb-3"><input type="tel" class="form-control form-control-lg" placeholder="Phone Number" required></div><div class="mb-3"><select class="form-select form-select-lg"><option>Select service</option><option>Rodent</option><option>Cockroach</option><option>Termite</option><option>Mosquito</option><option>Bed Bug</option><option>Bird Netting</option><option>Wood Borer</option><option>Spider</option><option>High Roof Cleaning</option></select></div><button type="submit" class="btn btn-brand w-100 py-3">Request Free Inspection</button></form></div><div class="col-lg-6"><div class="map-container"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d248756.11670862573!2d80.04419656705946!3d13.047487785971571!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5265ea4f7d3361%3A0x6e61a70b7b3a7c6d!2sChennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1710087654321!5m2!1sen!2sin" width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy"></iframe></div><div class="mt-3 bg-white p-3 rounded-4"><p><i class="bi bi-building"></i> <strong>Hygienic Care Pest Control</strong><br>28/6, Sydoji Street, Triplicane, Chennai-5.</p><p><i class="bi bi-envelope"></i> care@hygieniccarepestcontrol.com</p><p><i class="bi bi-telephone"></i> +91 81224 46622</p></div></div></div></section>
+  <section class="text-white py-5" style="background: linear-gradient(135deg,#2d6a4f 0%,#14281f 100%);"><div class="container text-center"><h2 class="fw-bold text-white animate__animated animate__tada">🛡️ Say goodbye to annoying pests. Call Hygienic Care now!</h2><p class="fs-5">Same-day service • Free inspection • Long-term protection</p><a href="tel:+918122446622" class="btn btn-light btn-lg text-brand fw-bold px-5 py-3 mt-2"><i class="bi bi-telephone"></i> Call 81224 46622</a><a href="https://wa.me/918122446622" class="btn btn-outline-light btn-lg fw-bold px-5 py-3 mt-2 ms-2"><i class="bi bi-whatsapp"></i> WhatsApp</a></div></section>
+  <section id="areas" class="bg-light py-5"><div class="container"><span class="eyebrow">Service Coverage</span><h2 class="section-title display-6 fw-bold">📍 Areas We Cover in Chennai</h2><div style="max-height:300px; overflow:auto; background:white; border-radius:28px; padding:10px;"><span class="badge-city">Abhiramapuram</span><a href="pest-control-adyar.html" class="badge-city text-decoration-none" style="cursor:pointer">Adyar</a><span class="badge-city">Alandur</span><span class="badge-city">Alwarthirunagar</span><a href="pest-control-ambattur.html" class="badge-city text-decoration-none" style="cursor:pointer">Ambattur</a><span class="badge-city">Aminjikarai</span><span class="badge-city">Anakaputhur</span><span class="badge-city">Annamalaipuram</span><a href="pest-control-anna-nagar.html" class="badge-city text-decoration-none" style="cursor:pointer">Anna nagar</a><span class="badge-city">Arumbakkam</span><span class="badge-city">Ashok Nagar</span><span class="badge-city">Avadi</span><span class="badge-city">Ayanavaram</span><span class="badge-city">Besant Nagar</span><span class="badge-city">Broadway</span><span class="badge-city">Central</span><span class="badge-city">Chennai</span><span class="badge-city">Chepauk</span><span class="badge-city">Chetpet</span><span class="badge-city">Chintadripet</span><span class="badge-city">Choolai</span><span class="badge-city">Padur</span><span class="badge-city">Kelambakkam</span><span class="badge-city">ECR</span><span class="badge-city">Egmore</span><span class="badge-city">karapakkam</span><span class="badge-city">Neelankarai</span><span class="badge-city">Pozhichalur</span><span class="badge-city">Taramani</span><span class="badge-city">Ayapakkam</span><a href="pest-control-chromepet.html" class="badge-city text-decoration-none" style="cursor:pointer">Chromepet</a><span class="badge-city">Ekkaduthangal</span><span class="badge-city">Ennore</span><span class="badge-city">Gopalapuram</span><span class="badge-city">Guduvanchery</span><a href="pest-control-guindy.html" class="badge-city text-decoration-none" style="cursor:pointer">Guindy</a><span class="badge-city">Jafferkhanpet</span><span class="badge-city">K K Nagar</span><span class="badge-city">Kilpauk</span><span class="badge-city">Kodambakkam</span><span class="badge-city">Kolathur</span><span class="badge-city">Korattur</span><span class="badge-city">Korukkupet</span><span class="badge-city">Koyambedu</span><span class="badge-city">Kundrathur</span><span class="badge-city">Madhavaram</span><span class="badge-city">Madipakkam</span><span class="badge-city">Mambalam</span><span class="badge-city">Manali</span><span class="badge-city">Mandaveli</span><span class="badge-city">Washermenpet</span><span class="badge-city">Mambakkam</span><span class="badge-city">Selaiyur</span><span class="badge-city">Palavakkam</span><span class="badge-city">Maduravoyal</span><span class="badge-city">Thirumullaivoyal</span><span class="badge-city">Pammal</span><span class="badge-city">Valasaravakkam</span><span class="badge-city">Potheri</span><span class="badge-city">Iyyapanthangal</span><span class="badge-city">Mannady</span><a href="pest-control-medavakkam.html" class="badge-city text-decoration-none" style="cursor:pointer">Medavakkam</a><span class="badge-city">Meenambakkam</span><span class="badge-city">Moolakadai</span><a href="pest-control-mylapore.html" class="badge-city text-decoration-none" style="cursor:pointer">Mylapore</a><span class="badge-city">Nanganallur</span><span class="badge-city">Nandanam</span><a href="pest-control-nungambakkam.html" class="badge-city text-decoration-none" style="cursor:pointer">Nungambakkam</a><span class="badge-city">Oragadam</span><span class="badge-city">Padi</span><span class="badge-city">Pallavaram</span><span class="badge-city">Palavanthangal</span><span class="badge-city">Pattabiram</span><a href="pest-control-perambur.html" class="badge-city text-decoration-none" style="cursor:pointer">Perambur</a><span class="badge-city">Perungudi</span><span class="badge-city">Poonamallee</span><a href="pest-control-porur.html" class="badge-city text-decoration-none" style="cursor:pointer">Porur</a><span class="badge-city">Puzhal</span><span class="badge-city">Purasawalkam</span><span class="badge-city">Royapuram</span><span class="badge-city">Redhills</span><span class="badge-city">Royapettah</span><span class="badge-city">Urapakkam</span><span class="badge-city">Kovalam</span><span class="badge-city">St Thomas mount</span><span class="badge-city">Chitlapakkam</span><span class="badge-city">Kattankulathur</span><span class="badge-city">Perungalathur</span><span class="badge-city">Perumbakkam</span><span class="badge-city">Chinmaya nagar</span><span class="badge-city">Saidapet</span><span class="badge-city">Saligramam</span><span class="badge-city">Santhome</span><span class="badge-city">Sholavaram</span><a href="pest-control-sholinganallur.html" class="badge-city text-decoration-none" style="cursor:pointer">Sholinganallur</a><span class="badge-city">Sowcarpet</span><a href="pest-control-tambaram.html" class="badge-city text-decoration-none" style="cursor:pointer">Tambaram</a><span class="badge-city">Teynampet</span><span class="badge-city">Triplicane</span><span class="badge-city">Thiruverkadu</span><span class="badge-city">Thiruvottiyur</span><span class="badge-city">Tondiarpet</span><a href="pest-control-t-nagar.html" class="badge-city text-decoration-none" style="cursor:pointer">T Nagar</a><a href="pest-control-vadapalani.html" class="badge-city text-decoration-none" style="cursor:pointer">Vadapalani</a><span class="badge-city">Vandalur</span><a href="pest-control-velachery.html" class="badge-city text-decoration-none" style="cursor:pointer">Velachery</a><span class="badge-city">Villivakkam</span><span class="badge-city">Virugambakkam</span><span class="badge-city">Vyasarpadi</span><a href="pest-control-omr.html" class="badge-city text-decoration-none" style="cursor:pointer">OMR</a><span class="badge-city">Thoraipakkam</span><span class="badge-city">Siruseri</span><span class="badge-city">Pallikaranai</span><span class="badge-city">Thalambur</span><span class="badge-city">Navallur</span><span class="badge-city">Ponneri</span><span class="badge-city">thiruvanmiyur</span><span class="badge-city">nerkundram</span><span class="badge-city">thirumangalam</span></div></div></section>
   <footer class="footer pt-5 pb-4"><div class="container"><div class="row"><div class="col-md-4 mb-4"><h4 class="text-white"><i class="bi bi-shield-shaded"></i> Hygienic Care Pest Control</h4><p>#1 Pest control service in Chennai. Cockroach, rat, termite experts. WHO approved chemicals.</p><p><i class="bi bi-geo-alt"></i> 28/6, Sydoji Street, Triplicane, Chennai-5.<br><i class="bi bi-envelope"></i> care@hygieniccarepestcontrol.com<br><i class="bi bi-telephone"></i> +91 81224 46622</p></div><div class="col-md-4 mb-4"><h5>Quick links</h5><ul class="list-unstyled"><li><a href="#home">Home</a></li><li><a href="#about">About Us</a></li><li><a href="#services">Services</a></li><li><a href="#solutions">Solutions</a></li><li><a href="#products">Products</a></li><li><a href="#sanitization">Sanitization</a></li><li><a href="#blog">Blog</a></li><li><a href="#clients">Our Clients</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#testimonials">Customer Voice</a></li><li><a href="#contact">Contact</a></li></ul></div><div class="col-md-4 mb-4"><h5>Special Offers</h5><p>Pest Control in Chennai | Madurai | Trichy | Coimbatore</p><h5>Get Connect</h5><p>Are we friends on social media? Use the buttons below to connect.</p><div class="d-flex gap-3"><a href="#" class="text-white fs-4"><i class="bi bi-facebook"></i></a><a href="#" class="text-white fs-4"><i class="bi bi-instagram"></i></a></div></div></div><hr class="border-secondary"><div class="text-center text-white-50">© Hygienic Care Pest Control. All Rights Reserved.</div></div></footer>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
 
