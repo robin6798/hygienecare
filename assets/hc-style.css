@@ -76,6 +76,7 @@ section{ position:relative; z-index:1; }
 .navbar{ background:rgba(255,255,255,.72)!important; backdrop-filter:blur(16px) saturate(140%); -webkit-backdrop-filter:blur(16px) saturate(140%); box-shadow:var(--shadow-sm); border-bottom:1px solid rgba(255,255,255,.5); }
 .navbar-brand{ font-family:'Fraunces',serif; font-weight:600; }
 .brand-logo{ height:48px; width:auto; mix-blend-mode:multiply; }
+.sub-hero-img{ width:100%; max-width:420px; aspect-ratio:4/3; object-fit:cover; border-radius:24px; box-shadow:var(--shadow-lg); margin:0 auto 1.25rem; display:block; }
 .nav-link{ font-weight:500; color:var(--ink); border-radius:30px; padding:.4rem .9rem!important; transition:.2s; }
 .nav-link:hover{ color:var(--green); background:var(--green-50); }
 
