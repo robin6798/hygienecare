@@ -285,7 +285,7 @@
 
   <!-- CTA / Contact -->
   <section class="py-5 bg-white" id="contact">
-    <div class="container">
+    <div class="container"><div class="row justify-content-center mb-5"><div class="col-lg-8 col-xl-7"><form class="bg-white p-4 p-md-5 rounded-4 shadow text-start" onsubmit="return hcLead(event)"><h3 class="h4 fw-bold text-brand mb-1">Get a free quote in 30 minutes</h3><p class="small text-muted mb-4">Leave your details and we&#39;ll WhatsApp you right back with pricing &amp; a slot.</p><input type="hidden" name="hcservice" value="Sanitization Service"><div class="mb-3"><input name="hcname" type="text" class="form-control form-control-lg" placeholder="Your Name" required></div><div class="mb-3"><input name="hcphone" type="tel" class="form-control form-control-lg" placeholder="Phone / WhatsApp Number" pattern="[0-9+ ]{7,15}" required></div><div class="mb-3"><textarea name="hcmsg" class="form-control" rows="2" placeholder="Your area / what you need (optional)"></textarea></div><button type="submit" class="btn btn-brand w-100 py-3 fw-bold"><i class="bi bi-whatsapp me-1"></i> Get My Free Quote</button><p class="small text-center text-muted mt-2 mb-0"><i class="bi bi-shield-lock-fill text-brand"></i> Replies in ~30 mins &middot; No spam &middot; No obligation</p></form></div></div>
       <div class="cta-band text-center">
         <h2 class="fw-bold mb-2">🛡️ A Safer, Germ-Free Space — Book Now</h2>
         <p class="mb-4">Hospital-grade disinfectants • Safe &amp; non-toxic • Trained staff • Same-day service</p>
@@ -334,5 +334,8 @@
       b.addEventListener('click', function(){ b.parentElement.classList.toggle('open'); });
     });
   </script>
+<script>
+function hcLead(e){e.preventDefault();var f=e.target;var t="Hi Hygienic Care! I would like a free quote / inspection.\n\nName: "+f.hcname.value+"\nPhone: "+f.hcphone.value+"\nService: "+f.hcservice.value+(f.hcmsg.value?"\nDetails: "+f.hcmsg.value:"");window.open("https://wa.me/918122446622?text="+encodeURIComponent(t),"_blank");return false;}
+</script>
 </body>
 </html>
