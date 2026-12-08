@@ -3,34 +3,40 @@
 
   <url>
     <loc>https://robin6798.github.io/hygienecare/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
 
-  <!-- Service pages -->
-  <url><loc>https://robin6798.github.io/hygienecare/termite-control-chennai.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://robin6798.github.io/hygienecare/cockroach-control-chennai.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://robin6798.github.io/hygienecare/rodent-control-chennai.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://robin6798.github.io/hygienecare/mosquito-control-chennai.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://robin6798.github.io/hygienecare/bed-bug-control-chennai.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <!-- Core service pages -->
+  <url><loc>https://robin6798.github.io/hygienecare/cleaning-services-chennai.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://robin6798.github.io/hygienecare/sanitization-services-chennai.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://robin6798.github.io/hygienecare/ro-water-purifier-service-chennai.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://robin6798.github.io/hygienecare/ac-service-chennai.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+
+  <!-- Pest control service pages -->
+  <url><loc>https://robin6798.github.io/hygienecare/termite-control-chennai.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://robin6798.github.io/hygienecare/cockroach-control-chennai.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://robin6798.github.io/hygienecare/rodent-control-chennai.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://robin6798.github.io/hygienecare/mosquito-control-chennai.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://robin6798.github.io/hygienecare/bed-bug-control-chennai.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
 
   <!-- Area pages -->
-  <url><loc>https://robin6798.github.io/hygienecare/pest-control-velachery.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://robin6798.github.io/hygienecare/pest-control-adyar.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://robin6798.github.io/hygienecare/pest-control-anna-nagar.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://robin6798.github.io/hygienecare/pest-control-t-nagar.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://robin6798.github.io/hygienecare/pest-control-tambaram.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://robin6798.github.io/hygienecare/pest-control-omr.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://robin6798.github.io/hygienecare/pest-control-porur.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://robin6798.github.io/hygienecare/pest-control-chromepet.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://robin6798.github.io/hygienecare/pest-control-mylapore.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://robin6798.github.io/hygienecare/pest-control-nungambakkam.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://robin6798.github.io/hygienecare/pest-control-guindy.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://robin6798.github.io/hygienecare/pest-control-perambur.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://robin6798.github.io/hygienecare/pest-control-ambattur.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://robin6798.github.io/hygienecare/pest-control-medavakkam.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://robin6798.github.io/hygienecare/pest-control-sholinganallur.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://robin6798.github.io/hygienecare/pest-control-vadapalani.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://robin6798.github.io/hygienecare/pest-control-velachery.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://robin6798.github.io/hygienecare/pest-control-adyar.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://robin6798.github.io/hygienecare/pest-control-anna-nagar.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://robin6798.github.io/hygienecare/pest-control-t-nagar.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://robin6798.github.io/hygienecare/pest-control-tambaram.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://robin6798.github.io/hygienecare/pest-control-omr.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://robin6798.github.io/hygienecare/pest-control-porur.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://robin6798.github.io/hygienecare/pest-control-chromepet.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://robin6798.github.io/hygienecare/pest-control-mylapore.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://robin6798.github.io/hygienecare/pest-control-nungambakkam.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://robin6798.github.io/hygienecare/pest-control-guindy.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://robin6798.github.io/hygienecare/pest-control-perambur.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://robin6798.github.io/hygienecare/pest-control-ambattur.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://robin6798.github.io/hygienecare/pest-control-medavakkam.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://robin6798.github.io/hygienecare/pest-control-sholinganallur.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://robin6798.github.io/hygienecare/pest-control-vadapalani.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 
 </urlset>
