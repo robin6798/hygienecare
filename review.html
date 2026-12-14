@@ -36,6 +36,8 @@
     .star-input input:focus-visible + label{ outline:2px solid var(--green); outline-offset:3px; border-radius:6px; }
     .step-num{ display:inline-flex; align-items:center; justify-content:center; width:2.2rem; height:2.2rem; border-radius:50%; background:var(--grad-brand); color:#fff; font-weight:700; margin-bottom:.75rem; }
     .review-note{ font-size:.85rem; color:var(--muted); }
+    /* hc-style.css paints .bi inside .content-card with a teal gradient; keep button icons the button's own colour */
+    .content-card .btn .bi{ background:none; -webkit-background-clip:border-box; background-clip:border-box; -webkit-text-fill-color:currentColor; color:inherit; }
   </style>
 </head>
 <body>
